@@ -18,38 +18,68 @@
             }
         }
     </script>
+
+    <style>
+        .application-container {
+            max-width: 700px;
+            margin: 28px auto;
+            background: #fff;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.10);
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 26px;
+            text-align: center;
+        }
+        button {
+            margin-top: 16px;
+            width: 100%;
+            padding: 12px;
+            background: #1075e8;
+            color: #fff;
+            font-size: 17px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+    </style>
 </head>
 
 <body>
+
     <div class="application-container">
         <h2>Driver Application Form</h2>
 
-        <form action="https://formsubmit.co/shaxriyor.z@icloud.com" method="POST">
+        <form action="https://formsubmit.co/shaxriyor.z@icloud.com" 
+              method="POST" enctype="multipart/form-data">
 
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_subject" value="New Driver Application" />
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_subject" value="New Driver Application">
 
             <label>Full Name</label>
-            <input type="text" name="Full Name" required />
+            <input type="text" name="Full Name" required>
 
             <label>Phone Number</label>
-            <input type="text" name="Phone" required />
+            <input type="text" name="Phone" required>
 
             <label>Email</label>
-            <input type="email" name="Email" required />
+            <input type="email" name="Email" required>
 
             <label>Experience (Years OTR)</label>
-            <input type="number" id="exp" name="Experience" min="1" required oninput="updatePay()" />
+            <input type="number" id="exp" name="Experience" min="1" required oninput="updatePay()">
 
             <label>Pay (Auto)</label>
-            <input type="text" id="pay" name="Pay" value="26% / 60 CPM" readonly />
+            <input type="text" id="pay" name="Pay" value="26% / 60 CPM" readonly>
 
             <label>Payment Type</label>
-            <input type="text" name="Payment Type" value="1099 Only" readonly />
+            <input type="text" name="Payment Type" value="1099 Only" readonly>
 
             <label>Trailer Type</label>
-            <input type="text" name="Trailer Default" value="Dry Van / Reefer" readonly />
+            <input type="text" name="Trailer Default" value="Dry Van / Reefer" readonly>
 
             <label>Add Additional Trailer (optional)</label>
             <select name="Additional Trailer">
@@ -68,34 +98,41 @@
             </select>
 
             <label>Weekly Miles</label>
-            <input type="number" name="Weekly Miles" min="4000" max="5000" value="4000" required />
+            <input type="number" name="Weekly Miles" min="4000" max="5000" value="4000" required>
 
-            <label>Amazon Type</label>
-            <select name="Amazon">
-                <option value="Relay">Relay</option>
-                <option value="On Account">On Account</option>
+            <label>Amazon Account?</label>
+            <select name="Amazon Yes/No">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
             </select>
 
             <label>Last Company</label>
-            <input type="text" name="Last Company" required />
+            <input type="text" name="Last Company" required>
 
             <label>Location</label>
-            <input type="text" name="Location" required />
+            <input type="text" name="Location" required>
 
             <label>ZIP Code</label>
-            <input type="text" name="Zip Code" required />
-
-            <label>Violations (optional)</label>
-            <input type="text" name="Violations" />
+            <input type="text" name="Zip Code" required>
 
             <label>Ready Date</label>
-            <input type="date" name="Ready Date" required />
+            <input type="date" name="Ready Date" required>
 
             <label>Referred By</label>
-            <input type="text" name="Referred By" value="Shane" readonly />
+            <input type="text" name="Referred By" value="Shane" readonly>
 
-            <button type="submit" class="btn-submit">Submit Application</button>
+            <label>CDL Front</label>
+            <input type="file" name="CDL Front" accept="image/*,application/pdf" required>
+
+            <label>CDL Back</label>
+            <input type="file" name="CDL Back" accept="image/*,application/pdf" required>
+
+            <label>Medical Card</label>
+            <input type="file" name="Medical Card" accept="image/*,application/pdf" required>
+
+            <button type="submit">Submit Application</button>
         </form>
     </div>
+
 </body>
 </html>
