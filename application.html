@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Driver Application</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <script>
+        function updatePay() {
+            let exp = Number(document.getElementById("exp").value);
+            let payField = document.getElementById("pay");
+
+            if (exp >= 2) {
+                payField.value = "28% / 65 CPM";
+            } else {
+                payField.value = "26% / 60 CPM";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="application-container">
+        <h2>Driver Application Form</h2>
+
+        <form action="https://formsubmit.co/shaxriyor.z@icloud.com" method="POST">
+
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_subject" value="New Driver Application" />
+
+            <label>Full Name</label>
+            <input type="text" name="Full Name" required />
+
+            <label>Phone Number</label>
+            <input type="text" name="Phone" required />
+
+            <label>Email</label>
+            <input type="email" name="Email" required />
+
+            <label>Experience (Years OTR)</label>
+            <input type="number" id="exp" name="Experience" min="1" required oninput="updatePay()" />
+
+            <label>Pay (Auto)</label>
+            <input type="text" id="pay" name="Pay" value="26% / 60 CPM" readonly />
+
+            <label>Payment Type</label>
+            <input type="text" name="Payment Type" value="1099 Only" readonly />
+
+            <label>Trailer Type</label>
+            <input type="text" name="Trailer Default" value="Dry Van / Reefer" readonly />
+
+            <label>Add Additional Trailer (optional)</label>
+            <select name="Additional Trailer">
+                <option value="None">None</option>
+                <option value="Hazmat">Hazmat</option>
+                <option value="Tanker">Tanker</option>
+                <option value="Flatbed">Flatbed</option>
+            </select>
+
+            <label>Home Time</label>
+            <select name="Home Time" required>
+                <option value="3 week on / 3 day off">3 week on / 3 day off</option>
+                <option value="4 week on / 4 day off">4 week on / 4 day off</option>
+                <option value="5 week on / 5 day off">5 week on / 5 day off</option>
+                <option value="6–8 week on / 1 week off">6–8 week on / 1 week off</option>
+            </select>
+
+            <label>Weekly Miles</label>
+            <input type="number" name="Weekly Miles" min="4000" max="5000" value="4000" required />
+
+            <label>Amazon Type</label>
+            <select name="Amazon">
+                <option value="Relay">Relay</option>
+                <option value="On Account">On Account</option>
+            </select>
+
+            <label>Last Company</label>
+            <input type="text" name="Last Company" required />
+
+            <label>Location</label>
+            <input type="text" name="Location" required />
+
+            <label>ZIP Code</label>
+            <input type="text" name="Zip Code" required />
+
+            <label>Violations (optional)</label>
+            <input type="text" name="Violations" />
+
+            <label>Ready Date</label>
+            <input type="date" name="Ready Date" required />
+
+            <label>Referred By</label>
+            <input type="text" name="Referred By" value="Shane" readonly />
+
+            <button type="submit" class="btn-submit">Submit Application</button>
+        </form>
+    </div>
+</body>
+</html>
